@@ -48,12 +48,10 @@ export default function Agendamentos() {
     carregar();
   }, []);
 
-  // ---- Relacionamentos (junção pelos ids) ----
   const clienteDe = (a) => clientes.find((c) => c.id === a.clienteId);
   const servicoDe = (a) => servicos.find((s) => s.id === a.servicoId);
   const prestadorDeServico = (s) => prestadores.find((p) => p.id === s?.prestadorId);
 
-  // Modalidades possíveis dependem do local de atendimento do prestador
   const servico = servicos.find((s) => s.id === servicoSelecionado);
   const prestador = prestadorDeServico(servico);
   const modalidadesPermitidas = !prestador
@@ -63,11 +61,10 @@ export default function Agendamentos() {
     : MODALIDADES.filter((m) => m.value === prestador.localAtendimento);
 
   useEffect(() => {
-    // Se o prestador atende em uma só modalidade, ela é aplicada automaticamente
     if (aberto && modalidadesPermitidas.length === 1) {
       form.setFieldValue('modalidade', modalidadesPermitidas[0].value);
     }
-  }, [servicoSelecionado, aberto]); // eslint-disable-line
+  }, [servicoSelecionado, aberto]); 
 
   function abrirNovo() {
     setEditando(null);
@@ -95,7 +92,6 @@ export default function Agendamentos() {
     const servicoEscolhido = servicos.find((s) => s.id === valores.servicoId);
     const donoDoServico = servicoEscolhido?.prestadorId;
 
-    // Regra: o prestador não pode ter dois agendamentos confirmados no mesmo horário
     const conflito = agendamentos.some(
       (a) =>
         a.id !== editando?.id &&
@@ -118,7 +114,7 @@ export default function Agendamentos() {
       situacao: valores.situacao,
       data,
       hora,
-      ...calcularValores(servicoEscolhido.valor), // valor, comissão de 10% e líquido
+      ...calcularValores(servicoEscolhido.valor),
     };
     try {
       if (editando) {
@@ -143,7 +139,6 @@ export default function Agendamentos() {
     await carregar();
   }
 
-  // Regra de cancelamento: 24h ou mais de antecedência = reembolso integral
   function confirmarCancelamento(a) {
     const horas = juntar(a.data, a.hora).diff(dayjs(), 'hour', true);
     modal.confirm({

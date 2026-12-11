@@ -29,3 +29,5 @@ src/
 ## Deploy
 
 Projeto pronto para a Vercel (`vercel.json` já configurado para rotas do React Router).
+
+link do Deploy: https://findly-six-tau.vercel.app

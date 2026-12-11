@@ -28,7 +28,7 @@ export const CIDADES = [
   'Porto Alegre',
 ];
 
-// Dados de demonstração (todos fictícios)
+// Dados de demonstração 
 export const PRESTADORES_INICIAIS = [
   {
     id: 1,

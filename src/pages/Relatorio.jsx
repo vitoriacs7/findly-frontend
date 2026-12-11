@@ -25,8 +25,7 @@ export default function Relatorio() {
         prestadorDAO.listar(),
       ]);
       setClientes(cli);
-
-      // Junção: agendamento -> serviço -> prestador
+      
       const porPrestador = prestadores.map((p) => {
         const idsServicos = servicos.filter((s) => s.prestadorId === p.id).map((s) => s.id);
         const itens = agendamentos.filter((a) => idsServicos.includes(a.servicoId));

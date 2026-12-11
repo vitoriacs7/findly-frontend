@@ -12,10 +12,8 @@ export const SITUACOES = [
   { value: 'CANCELADO', label: 'Cancelado', cor: 'red' },
 ];
 
-// Datas de demonstração calculadas a partir de hoje (primeira execução)
 const dia = (deslocamento) => dayjs().add(deslocamento, 'day').format('YYYY-MM-DD');
 
-// Cada agendamento relaciona um cliente (clienteId) e um serviço (servicoId)
 export const AGENDAMENTOS_INICIAIS = [
   { id: 1, clienteId: 1, servicoId: 1, data: dia(3), hora: '09:00', modalidade: 'DOMICILIO', situacao: 'CONFIRMADO', ...calcularValores(80) },
   { id: 2, clienteId: 1, servicoId: 5, data: dia(-5), hora: '10:00', modalidade: 'ESPACO_FISICO', situacao: 'CONCLUIDO', ...calcularValores(50) },
