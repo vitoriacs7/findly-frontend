@@ -1,13 +1,17 @@
 import { LocalStorageDAO } from './LocalStorageDAO.js';
+import { ApiDAO } from './ApiDAO.js';
+import { API_URL } from './config.js';
 import { SERVICOS_INICIAIS } from '../models/servico.js';
 
-class ServicoDAO extends LocalStorageDAO {
+class ServicoDAO extends (API_URL ? ApiDAO : LocalStorageDAO) {
   constructor() {
-    super('findly_servicos', SERVICOS_INICIAIS);
+    if (API_URL) super('servicos');
+    else super('findly_servicos', SERVICOS_INICIAIS);
   }
 
+  // Relacionamento: servicos de um prestador
   async listarPorPrestador(prestadorId) {
-    return this._ler().filter((s) => s.prestadorId === prestadorId);
+    return (await this.listar()).filter((s) => s.prestadorId === prestadorId);
   }
 }
 
